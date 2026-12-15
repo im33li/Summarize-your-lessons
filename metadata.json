@@ -1,0 +1,6 @@
+{
+  "name": "أنشئ ملزمتك بنفسك",
+  "description": "أداة متكاملة لتحويل صور الدفاتر وملفات PDF إلى ملزمة دراسية واحدة مرتبة وملونة ومقسمة حسب المواضيع بنفس النص الأصلي دون تعديل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

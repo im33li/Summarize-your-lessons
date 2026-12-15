@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-ui: 'Readex Pro', 'Cairo', system-ui, -apple-system, sans-serif;
+    --font-editorial: 'Amiri', Georgia, serif;
+    --font-cairo: 'Cairo', 'Readex Pro', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --app-bg: #f8fafc;
+    --app-surface: #ffffff;
+    --app-surface-alt: #f1f5f9;
+    --app-border: #e2e8f0;
+
+    --app-accent: #1e40af;
+    --app-accent-hover: #1e3a8a;
+    --app-accent-soft: rgba(30, 64, 175, 0.1);
+    --app-accent-border: rgba(30, 64, 175, 0.35);
+    --app-accent-text: #1e40af;
+  }
+
+  .dark {
+    --app-bg: #020617;
+    --app-surface: #0f172a;
+    --app-surface-alt: #1e293b;
+    --app-border: #1e293b;
+
+    --app-accent-soft: rgba(96, 165, 250, 0.14);
+    --app-accent-border: rgba(96, 165, 250, 0.4);
+  }
+
+  html {
+    font-family: var(--font-ui);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--app-bg);
+    color: #0f172a;
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark body {
+    background-color: var(--app-bg);
+    color: #f1f5f9;
+  }
+}
+
+.bg-app-accent {
+  background-color: var(--app-accent);
+}
+.hover\:bg-app-accent-hover:hover {
+  background-color: var(--app-accent-hover);
+}
+.text-app-accent {
+  color: var(--app-accent-text);
+}
+.border-app-accent {
+  border-color: var(--app-accent);
+}
+.bg-app-accent-soft {
+  background-color: var(--app-accent-soft);
+}
+.border-app-accent-soft {
+  border-color: var(--app-accent-border);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-cairo {
+  font-family: var(--font-cairo);
+}
+
+.font-readex {
+  font-family: var(--font-ui);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars for long file lists and preview sheets */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Print-to-PDF native vector rendering */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .malzama-print-container {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .malzama-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: auto !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .malzama-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .malzama-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
